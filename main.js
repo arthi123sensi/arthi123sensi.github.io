@@ -225,7 +225,7 @@
         consent: form.elements.consent ? form.elements.consent.checked : undefined,
       };
       var submitBtn = form.querySelector('button[type=submit]');
-      submitBtn.disabled = true; status.textContent = 'Sending…';
+      submitBtn.disabled = true; status.textContent = 'Sending… this can take up to a minute. Please keep this page open.';
       fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
