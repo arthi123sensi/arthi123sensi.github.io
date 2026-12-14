@@ -82,11 +82,14 @@
       answer: 'After go-live we offer support and maintenance plans: monitoring, bug fixes, security updates, and improvements. With AutoHeal, many pipeline failures are fixed automatically before anyone notices.',
       chips: MORE_CHIPS },
     { id: 'about', keys: ['who are you', 'about', 'company', 'team', 'viarntech', 'experience', 'background'],
-      answer: '<b>ViarnTech</b> is a technology company focused on agentic AI. Our team has hands-on experience across AWS, Azure and Google Cloud, networking and security. Our motto is <b>Innovate · Automate · Empower</b>.',
+      answer: '<b>ViarnTech</b> helps businesses modernize technology operations through AI, cloud engineering, database reliability and workflow automation. We are based in <b>Thoraipakkam, Chennai</b> and work remote-first with clients in India and abroad. Our motto is <b>Innovate · Automate · Empower</b>.',
       chips: MAIN_CHIPS },
     { id: 'thanks', keys: ['thank', 'thanks', 'great', 'awesome', 'cool', 'ok thanks', 'nandri'],
       answer: "You're welcome! Is there anything else you'd like to know?",
       chips: MAIN_CHIPS },
+    { id: 'location', keys: ['where', 'location', 'located', 'office', 'address', 'chennai', 'thoraipakkam', 'phone number', 'mobile', 'whatsapp', 'number', 'visit'],
+      answer: 'We are based in <b>Thoraipakkam, Chennai</b>, and work <b>remote-first</b>: meetings happen online, and we do not have a walk-in office yet. Call us on <a href="tel:+918939147259"><b>+91 89391 47259</b></a> (Mon–Fri, 10:00–18:00 IST).',
+      chips: [{ label: 'Talk to our team', action: 'lead' }, { label: 'Our services', intent: 'services' }] },
     { id: 'contact', keys: ['contact', 'email', 'mail', 'call', 'phone', 'talk', 'human', 'person', 'sales team', 'demo', 'meeting', 'reach'],
       action: 'lead' }
   ];
@@ -220,7 +223,7 @@
 
   function startLead(need) {
     lead = { step: 'name', need: need || '' };
-    botSay("Great, I'll connect you with our team by email. First, what's your name?", [CANCEL]);
+    botSay("Great, I'll connect you with our team. (Prefer to call? <a href=\"tel:+918939147259\">+91 89391 47259</a>.) First, what's your name?", [CANCEL]);
   }
   function cancelLead() {
     lead = { step: null };

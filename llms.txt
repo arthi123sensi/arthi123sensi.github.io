@@ -1,17 +1,27 @@
 # ViarnTech
 
-> ViarnTech is an IT services and AI automation company serving businesses in Chennai, India, and worldwide. It builds custom AI agents, self-healing CI/CD pipelines, HRMS automation solutions and secure cloud hosting on AWS, Azure and Google Cloud.
+> ViarnTech helps businesses modernize technology operations through AI, cloud engineering, database reliability and workflow automation. Based in Thoraipakkam, Chennai, India; works remote-first with clients in India and internationally, including the USA. Phone: +91 89391 47259.
 
-ViarnTech combines agentic AI with multi-cloud engineering to automate repetitive business processes, diagnose infrastructure failures and improve operational reliability. The company has delivered more than 15 agentic AI solutions.
-
-## Products and Solutions
-- [AutoHeal – Self-Healing CI/CD and Infrastructure](https://viarntech.com/autoheal.html): AI-powered monitoring, diagnosis and remediation for CI/CD pipelines, Kubernetes, Argo CD, virtual machines, web servers and databases. Supports configurable approval modes, independent connectors and full audit logs.
-- [ViarnTech HRMS – AI-Powered HR Automation](https://viarntech.com/hrms.html): Automates job description extraction, candidate sourcing, resume screening, interview scheduling, offers, onboarding, employee records, attendance, leave, payroll inputs, performance management and offboarding.
-- [Custom AI Agents and Agentic Solutions](https://viarntech.com/ai-agents.html): Purpose-built AI agents for IT incident triage, document and invoice processing, customer support, sales and HR workflows. Agents integrate with existing business systems and support human approval controls.
+ViarnTech is a technology services company with its own products. Services are organised as ViarnTech Cloud (AWS cloud architecture, database reliability, DevOps and automation, managed cloud support) and ViarnTech AI (AI workflow automation, AI agents, AIOps, HR workflow automation). Every product page states the product's real stage (concept, research, prototype, pilot, beta or available). ViarnTech has delivered more than 15 agentic AI solutions.
 
 ## Services
-- [IT Services and Business Automation](https://viarntech.com/#services): AI agents, business process automation, website development, Google SEO, CRM, ERP, healthcare platforms and cloud hosting.
-- [Secure Cloud Hosting and Disaster Recovery](https://viarntech.com/#hosting): Highly available cloud hosting on AWS, Microsoft Azure and Google Cloud with disaster recovery to a second region.
+- [Services overview](https://viarntech.com/services.html): all services, with the problem each solves and its deliverables
+- [AWS cloud architecture](https://viarntech.com/services.html#cloud-architecture): architecture, landing-zone, cost and reliability reviews
+- [Database reliability](https://viarntech.com/services.html#database-reliability): HA/DR review, backup validation, migration and performance
+- [DevOps and automation](https://viarntech.com/services.html#devops): CI/CD, infrastructure as code, observability
+- [AI workflow automation](https://viarntech.com/services.html#ai-automation): process discovery, agent prototypes, integration and evaluation
+- [Managed cloud support](https://viarntech.com/services.html#managed-support): monitoring, operational reviews, incident support under an agreed SLA
+- [AI agentic solutions](https://viarntech.com/ai-agents.html): examples of purpose-built AI agents
+
+## Products
+- [Products overview](https://viarntech.com/products.html): all products and their stage
+- [AutoHeal](https://viarntech.com/autoheal.html): AI-assisted CloudOps; prototype, pilots open; changes to production only after human approval
+- [HRMS](https://viarntech.com/hrms.html): recruitment and HR workflow automation; pilot; human review before every decision
+- [BikeCare AI](https://viarntech.com/products.html#bikecare): connected motorcycle health and maintenance; concept
+- [Healthcare Data Security](https://viarntech.com/products.html#healthcare-security): audit and tamper-evident data controls; research
 
 ## Company
-- [ViarnTech](https://viarntech.com/): Company overview, self-healing software products, AI automation services, multi-cloud engineering and options to request a quote.
+- [About](https://viarntech.com/about.html): mission, vision, approach and working model
+- [Industries](https://viarntech.com/industries.html): use cases for IT and SaaS, healthcare, recruitment, small businesses and vehicle service
+- [Contact](https://viarntech.com/contact.html): phone +91 89391 47259, enquiry form, free 30-minute discovery call
+- [Privacy notice](https://viarntech.com/privacy.html)

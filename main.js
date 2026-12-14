@@ -186,13 +186,24 @@
      Sends to the formEndpoint set in config.js. Empty means demo mode. */
   var FORM_ENDPOINT = (window.VIARN_CONFIG && window.VIARN_CONFIG.formEndpoint) || '';
   var form = document.getElementById('contactForm'), status = document.getElementById('formStatus');
+  /* "Request an assessment" buttons link to contact.html?interest=…: pre-select that option */
+  if (form && form.elements.service) {
+    var want = (new URLSearchParams(location.search).get('interest') || '').toLowerCase().replace(/\band\b/g, '&');
+    if (want) Array.prototype.some.call(form.elements.service.options, function (o) {
+      if (o.text.toLowerCase().indexOf(want) === 0 || want.indexOf(o.text.toLowerCase().replace(' (product)', '')) === 0) { o.selected = true; return true; }
+    });
+  }
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
       status.className = 'form-status';
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        status.textContent = 'Please enter your name and a valid work email.';
+        status.textContent = 'Please enter your name and a valid business email.';
+        status.classList.add('err'); return;
+      }
+      if (form.elements.consent && !form.elements.consent.checked) {
+        status.textContent = 'Please tick the box so we can use your details to reply.';
         status.classList.add('err'); return;
       }
       if (!FORM_ENDPOINT) {
@@ -205,6 +216,7 @@
         interest: form.elements.service.value,
         details: form.elements.message.value.trim(),
         source: 'Contact form', page: location.href,
+        consent: form.elements.consent ? form.elements.consent.checked : undefined,
         website: form.elements.website.value  /* honeypot: real people leave it empty */
       };
       var submitBtn = form.querySelector('button[type=submit]');
@@ -221,6 +233,29 @@
         })
         .then(function () { submitBtn.disabled = false; });
     });
+  }
+
+  /* ---------- Animated workflow diagram: steps light up in turn ---------- */
+  var wf = document.getElementById('howFlow');
+  if (wf) {
+    var wsteps = wf.querySelectorAll('.wf-step'), wn = wsteps.length, wi = 0, wtimer = null;
+    var wset = function (i) {
+      wi = i;
+      for (var k = 0; k < wn; k++) { wsteps[k].classList.toggle('is-active', k === i); wsteps[k].classList.toggle('is-done', k < i); }
+      wf.style.setProperty('--p', wn > 1 ? i / (wn - 1) : 1);
+    };
+    var wplay = function () { clearInterval(wtimer); wtimer = setInterval(function () { wset((wi + 1) % wn); }, 2600); };
+    var wstop = function () { clearInterval(wtimer); };
+    if (reduceMotion) { wset(wn - 1); }
+    else {
+      Array.prototype.forEach.call(wsteps, function (st, k) {
+        st.addEventListener('mouseenter', function () { wstop(); wset(k); });
+        st.addEventListener('mouseleave', wplay);
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) wplay(); else wstop(); }); }, { threshold: 0.3 }).observe(wf);
+      } else wplay();
+    }
   }
 
   var y = document.getElementById('year');
