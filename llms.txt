@@ -1,6 +1,6 @@
 # ViarnTech
 
-> ViarnTech helps businesses modernize technology operations through AI, cloud engineering, database reliability and workflow automation. Based in Thoraipakkam, Chennai, India; works remote-first with clients in India and internationally, including the USA. Phone: +91 89391 47259.
+> ViarnTech helps businesses modernize technology operations through AI, cloud engineering, database reliability and workflow automation. Based in Thoraipakkam, Chennai, India; works remote-first with clients in India and internationally, including the USA. Phone: +91 89391 47259. Email: viarntech@gmail.com.
 
 ViarnTech is a technology services company with its own products. Services are organised as ViarnTech Cloud (AWS cloud architecture, database reliability, DevOps and automation, managed cloud support) and ViarnTech AI (AI workflow automation, AI agents, AIOps, HR workflow automation). Every product page states the product's real stage (concept, research, prototype, pilot, beta or available). ViarnTech has delivered more than 15 agentic AI solutions.
 
@@ -23,5 +23,5 @@ ViarnTech is a technology services company with its own products. Services are o
 ## Company
 - [About](https://viarntech.com/about.html): mission, vision, approach and working model
 - [Industries](https://viarntech.com/industries.html): use cases for IT and SaaS, healthcare, recruitment, small businesses and vehicle service
-- [Contact](https://viarntech.com/contact.html): phone +91 89391 47259, enquiry form, free 30-minute discovery call
+- [Contact](https://viarntech.com/contact.html): phone +91 89391 47259, email viarntech@gmail.com, enquiry form, free 30-minute discovery call
 - [Privacy notice](https://viarntech.com/privacy.html)

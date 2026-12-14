@@ -88,7 +88,7 @@
       answer: "You're welcome! Is there anything else you'd like to know?",
       chips: MAIN_CHIPS },
     { id: 'location', keys: ['where', 'location', 'located', 'office', 'address', 'chennai', 'thoraipakkam', 'phone number', 'mobile', 'whatsapp', 'number', 'visit'],
-      answer: 'We are based in <b>Thoraipakkam, Chennai</b>, and work <b>remote-first</b>: meetings happen online, and we do not have a walk-in office yet. Call us on <a href="tel:+918939147259"><b>+91 89391 47259</b></a> (Mon–Fri, 10:00–18:00 IST).',
+      answer: 'We are based in <b>Thoraipakkam, Chennai</b>, and work <b>remote-first</b>: meetings happen online, and we do not have a walk-in office yet. Call us on <a href="tel:+918939147259"><b>+91 89391 47259</b></a> (Mon–Fri, 10:00–18:00 IST) or email <a href="mailto:viarntech@gmail.com"><b>viarntech@gmail.com</b></a>.',
       chips: [{ label: 'Talk to our team', action: 'lead' }, { label: 'Our services', intent: 'services' }] },
     { id: 'contact', keys: ['contact', 'email', 'mail', 'call', 'phone', 'talk', 'human', 'person', 'sales team', 'demo', 'meeting', 'reach'],
       action: 'lead' }

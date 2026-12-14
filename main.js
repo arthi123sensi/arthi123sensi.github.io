@@ -206,6 +206,15 @@
         status.textContent = 'Please tick the box so we can use your details to reply.';
         status.classList.add('err'); return;
       }
+      var COMPANY_EMAIL = (window.VIARN_CONFIG && window.VIARN_CONFIG.companyEmail) || '';
+      if (!FORM_ENDPOINT && COMPANY_EMAIL) {
+        /* No form service connected yet: open the visitor's email app with the enquiry filled in */
+        var company = form.elements.company.value.trim(), interest = form.elements.service.value, msg = form.elements.message.value.trim();
+        var body = 'Name: ' + name + '\nEmail: ' + email + (company ? '\nCompany: ' + company : '') + '\nInterested in: ' + interest + '\n\n' + msg;
+        location.href = 'mailto:' + COMPANY_EMAIL + '?subject=' + encodeURIComponent('Enquiry: ' + interest + (company ? ' (' + company + ')' : '')) + '&body=' + encodeURIComponent(body);
+        status.innerHTML = 'Your email app should open with the message ready to send. If it does not, email us at <a href="mailto:' + COMPANY_EMAIL + '">' + COMPANY_EMAIL + '</a>.';
+        status.classList.add('ok'); return;
+      }
       if (!FORM_ENDPOINT) {
         status.textContent = 'Thanks, ' + name + '. This is a demo form, so the message was not sent yet.';
         status.classList.add('ok'); form.reset(); return;

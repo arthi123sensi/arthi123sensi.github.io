@@ -7,6 +7,6 @@
                  Function or an AWS Lambda. Used by the chatbot and the
                  contact form. Leave empty to run in demo mode.            */
 window.VIARN_CONFIG = {
-  companyEmail: '',
+  companyEmail: 'viarntech@gmail.com',
   formEndpoint: ''
 };
