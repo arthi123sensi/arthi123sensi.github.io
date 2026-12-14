@@ -5,8 +5,8 @@
    formEndpoint  A form service URL that emails you each submission, e.g. a
                  Formspree form (https://formspree.io/f/xxxxxxx), an Azure
                  Function or an AWS Lambda. Used by the chatbot and the
-                 contact form. Leave empty to run in demo mode.            */
+                 contact form. Currently FormSubmit, which emails each enquiry to companyEmail.            */
 window.VIARN_CONFIG = {
   companyEmail: 'viarntech@gmail.com',
-  formEndpoint: ''
+  formEndpoint: 'https://formsubmit.co/ajax/viarntech@gmail.com'
 };

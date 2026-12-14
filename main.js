@@ -183,7 +183,7 @@
   if (location.hash.length > 1) setTimeout(function () { lightSection(location.hash.slice(1)); }, 600);
 
   /* ---------- Contact form ----------
-     Sends to the formEndpoint set in config.js. Empty means demo mode. */
+     Sends to the formEndpoint set in config.js (FormSubmit emails it to companyEmail). */
   var FORM_ENDPOINT = (window.VIARN_CONFIG && window.VIARN_CONFIG.formEndpoint) || '';
   var form = document.getElementById('contactForm'), status = document.getElementById('formStatus');
   /* "Request an assessment" buttons link to contact.html?interest=…: pre-select that option */
@@ -207,39 +207,34 @@
         status.classList.add('err'); return;
       }
       var COMPANY_EMAIL = (window.VIARN_CONFIG && window.VIARN_CONFIG.companyEmail) || '';
-      if (!FORM_ENDPOINT && COMPANY_EMAIL) {
-        /* No form service connected yet: open the visitor's email app with the enquiry filled in */
-        var company = form.elements.company.value.trim(), interest = form.elements.service.value, msg = form.elements.message.value.trim();
-        var body = 'Name: ' + name + '\nEmail: ' + email + (company ? '\nCompany: ' + company : '') + '\nInterested in: ' + interest + '\n\n' + msg;
-        location.href = 'mailto:' + COMPANY_EMAIL + '?subject=' + encodeURIComponent('Enquiry: ' + interest + (company ? ' (' + company + ')' : '')) + '&body=' + encodeURIComponent(body);
-        status.innerHTML = 'Your email app should open with the message ready to send. If it does not, email us at <a href="mailto:' + COMPANY_EMAIL + '">' + COMPANY_EMAIL + '</a>.';
-        status.classList.add('ok'); return;
-      }
-      if (!FORM_ENDPOINT) {
-        status.textContent = 'Thanks, ' + name + '. This is a demo form, so the message was not sent yet.';
-        status.classList.add('ok'); form.reset(); return;
-      }
+      /* Bots fill the hidden "website" field; real people never see it */
+      if (form.elements.website && form.elements.website.value) { status.textContent = 'Thanks, ' + name + '.'; status.classList.add('ok'); form.reset(); return; }
+      var fallback = function () {
+        status.innerHTML = 'Sorry, the message could not be sent. Please email us at <a href="mailto:' + COMPANY_EMAIL + '">' + COMPANY_EMAIL + '</a> or call <a href="tel:+918939147259">+91 89391 47259</a>.';
+        status.classList.add('err');
+      };
+      if (!FORM_ENDPOINT) { fallback(); return; }
       var payload = {
         name: name, email: email,
         company: form.elements.company.value.trim(),
         interest: form.elements.service.value,
         details: form.elements.message.value.trim(),
+        _subject: 'ViarnTech website enquiry: ' + form.elements.service.value + (form.elements.company.value.trim() ? ' (' + form.elements.company.value.trim() + ')' : ''),
+        _template: 'table',
         source: 'Contact form', page: location.href,
         consent: form.elements.consent ? form.elements.consent.checked : undefined,
-        website: form.elements.website.value  /* honeypot: real people leave it empty */
       };
       var submitBtn = form.querySelector('button[type=submit]');
       submitBtn.disabled = true; status.textContent = 'Sending…';
       fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) {
-          if (!r.ok) throw new Error();
-          status.textContent = 'Thanks, ' + name + '. We will reply within one business day.';
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          /* FormSubmit answers {success: "true"} only when the email was accepted */
+          if (!res.ok || String(res.d.success) !== 'true') throw new Error(res.d.message || 'not sent');
+          status.textContent = 'Thanks, ' + name + '. Your enquiry has been sent. We will reply within one business day.';
           status.classList.add('ok'); form.reset();
         })
-        .catch(function () {
-          status.textContent = 'The message could not be sent. Please try again in a minute.';
-          status.classList.add('err');
-        })
+        .catch(fallback)
         .then(function () { submitBtn.disabled = false; });
     });
   }

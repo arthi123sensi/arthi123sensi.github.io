@@ -283,6 +283,7 @@
     var payload = {
       _subject: 'ViarnTech chatbot lead: ' + lead.need,
       name: lead.name, email: lead.email, company: lead.company || '',
+      _template: 'table',
       interest: lead.need, details: lead.details || '', source: 'Website chatbot', page: location.href,
       transcript: transcript.join('\n')
     };
@@ -290,8 +291,8 @@
     if (CFG.formEndpoint) {
       setChips([]);
       fetch(CFG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'HTTP ' + r.status); }); })
+        .then(function () {
           botSay('Done! Your message has reached our team, ' + esc(lead.name) + '. An engineer will email you at <b>' + esc(lead.email) + '</b> within one business day.', MAIN_CHIPS);
         })
         .catch(function () {
@@ -309,7 +310,7 @@
         '<br><small>Or write to us at <b>' + esc(CFG.companyEmail) + '</b>.</small>', MAIN_CHIPS);
       return;
     }
-    botSay('Thanks, ' + esc(lead.name) + '! <small>(Demo mode: this message was not sent. Add your email or form endpoint in <code>config.js</code> to receive leads.)</small>', MAIN_CHIPS);
+    botSay('Please email us at <b>viarntech@gmail.com</b> or call <b>+91 89391 47259</b>, and our team will reply within one business day.', MAIN_CHIPS);
   }
 
   /* ---------- Input handling ---------- */
