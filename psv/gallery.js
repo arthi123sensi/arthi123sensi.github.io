@@ -1,0 +1,2 @@
+/* Written by add-photos.py */
+const PHOTOS=[{"src": "01.webp", "w": 720, "h": 540, "alt": ""}, {"src": "02.webp", "w": 719, "h": 539, "alt": ""}, {"src": "03.webp", "w": 608, "h": 456, "alt": ""}, {"src": "04.webp", "w": 800, "h": 600, "alt": ""}, {"src": "05.webp", "w": 738, "h": 553, "alt": ""}, {"src": "06.webp", "w": 800, "h": 600, "alt": ""}, {"src": "07.webp", "w": 800, "h": 600, "alt": ""}];

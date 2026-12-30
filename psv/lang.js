@@ -59,6 +59,8 @@ const TA={
  "Meet him in Kulithalai": "குளித்தலையில் சந்திக்கலாம்",
  "He also runs VR Gopal Chettiar & Sons, a store for vessels, furniture, electronics and home appliances.": "பாத்திரங்கள், மரச்சாமான்கள், மின்னணு மற்றும் வீட்டு உபயோகப் பொருட்களுக்கான கோபால் செட்டியார் கடையையும் நடத்துகிறார்.",
  "Menu": "மெனு",
+ "Gallery": "படங்கள்",
+ "Beautiful moments with leaders": "தலைவர்களுடன் அழகிய தருணம்",
  "Shop": "கடை",
  "VR Gopal Chettiar & Sons": "VR கோபால் செட்டியார் சன்",
  "Address": "முகவரி",

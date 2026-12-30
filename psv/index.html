@@ -6,8 +6,8 @@
 <title>PSV Rajagopal | Kulithalai</title>
 <meta name="description" content="The public journey of PSV Rajagopal, president of the Kulithalai Taluk All Traders’ Associations Federation.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f4a3f">
-<link rel="stylesheet" href="style.css?v=20261230e">
+<meta name="theme-color" content="#0f5a4b">
+<link rel="stylesheet" href="style.css?v=20261230t">
 </head>
 <body>
 <header class="top">
@@ -16,6 +16,7 @@
     <a href="#traders" data-go="traders">Traders</a>
     <a href="#temple" data-go="temple">Temple</a>
     <a href="#journey" data-go="journey">Journey</a>
+    <a href="#gallery" data-go="gallery">Gallery</a>
     <a class="phone-only" href="#contact" data-go="contact">Contact</a>
   </nav>
   <button id="lang" class="tool" type="button" lang="ta">தமிழ்</button>
@@ -25,7 +26,7 @@
 
 <main id="story">
 <div id="stage">
-  <svg id="scene" aria-hidden="true" focusable="false"><g id="world"><g id="props"></g><g id="hero"></g></g></svg>
+  <svg id="scene" aria-hidden="true" focusable="false"><g id="world"><g id="props"></g></g></svg>
 
   <section class="panel left" id="home">
     <div class="portrait"><img src="assets/psv-rajagopal.jpg" width="864" height="1080" alt="PSV Rajagopal in a white shirt"></div>
@@ -77,9 +78,14 @@
     <p class="note">Dates come from his public Facebook posts.</p>
   </section>
 
-  <section class="panel right" id="harmony">
+  <section class="panel mid" id="harmony">
     <h2>Harmony across faiths</h2>
     <p>In December 2026 he joined the CSI Church Christmas celebration as a special guest, with a message of religious harmony.</p>
+  </section>
+
+  <section class="panel" id="gallery">
+    <h2>Beautiful moments with leaders</h2>
+    <div id="photos"></div>
   </section>
 
   <section class="panel left" id="contact">
@@ -94,12 +100,15 @@
     <p class="note">© 2026 viarntech.com · All rights reserved</p>
   </section>
 
-  <nav id="track" aria-label="Chapters"><svg id="mini" viewBox="-30 -104 60 106" aria-hidden="true"></svg></nav>
+  <!-- The man has his own layer so that he passes in front of the text -->
+  <svg id="sky" aria-hidden="true" focusable="false"><g id="air"><g id="hero"></g></g></svg>
+  <nav id="track" aria-label="Chapters"><svg id="mini" viewBox="-34 -120 68 122" aria-hidden="true"></svg></nav>
 </div>
 </main>
 <a class="badge" href="https://viarntech.com/">Powered by ViarnTech</a>
-<script src="character.js?v=20261230e"></script>
-<script src="story.js?v=20261230e"></script>
-<script src="lang.js?v=20261230e"></script>
+<script src="frames.js?v=20261230t"></script><script src="character.js?v=20261230t"></script>
+<script src="gallery.js?v=20261230t"></script>
+<script src="story.js?v=20261230t"></script>
+<script src="lang.js?v=20261230t"></script>
 </body>
 </html>
