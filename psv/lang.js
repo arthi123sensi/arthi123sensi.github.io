@@ -74,7 +74,6 @@ const TA={
  "Home": "முகப்பு",
  "Nature": "இயற்கை",
  "Harmony": "நல்லிணக்கம்",
- "Music": "இசை",
  "Chapters": "பகுதிகள்",
  "Main": "முதன்மை",
  "PSV Rajagopal in a white shirt": "வெள்ளைச் சட்டையில் PSV ராஜகோபால்",
