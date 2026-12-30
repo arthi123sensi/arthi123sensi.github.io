@@ -8,7 +8,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)'),low=matchMedia('(max-h
 /* ---------- World layout: 1 unit is about 1% of the character's height; up is negative.
    Every chapter is a floor. Positions below are relative to that floor. ---------- */
 const HALF=240,DROP=150;
-// The bazaar building in the traders scene; the character walks along its flat roof.
+// The bazaar building in the traders scene; the character walks along the street in front of it.
 const SHOP={w:246,h:221};
 const names=['Nature movement', 'Ayyappan Trust', 'Vanigar Day', 'Vanigar Peravai', 'Kumbabishekam', 'Mariamman Vizha', 'Trichy District', 'Christmas guest'],whens=['Jan 2025', 'Apr 2025', 'Jun 2025', 'Nov 2025', 'Jan 2026', 'Jun 2026', 'Dec 2026', 'Dec 2026'],LAST=names.length-1;
 const step=i=>({x:i%2?-85:85,y:i*DROP});
@@ -26,8 +26,8 @@ const chapter=(id,run)=>{const c={id,t0:t,y0:id==='journey'?100:0};cam(c.y0);run
 const drop=(out,x,y=0)=>add('glide',1.25,{x,y,f:f+1,out});
 let fix,ask,open;const stops=[];
 chapter('home',()=>{add('wave',.5);add('walk',.45,{x:-222})});
-drop(-1,-96,-SHOP.h);
-chapter('traders',()=>{add('stand',.4);add('walk',.5,{x:0});add('greet',.7);add('walk',.5,{x:98});add('stand',.2);add('jump',.6,{x:216,y:0,h:20})});
+drop(-1,-205);
+chapter('traders',()=>{add('stand',.4);add('walk',.85,{x:0});add('greet',.75);add('walk',.9,{x:222})});
 drop(1,-190);
 chapter('temple',()=>{add('stand',.3);add('walk',.45,{x:-62});fix=add('reach',1);add('stand',.4);add('walk',.5,{x:-222})});
 drop(-1,-190);
@@ -61,7 +61,7 @@ const awning=(x,y,w,h,n,c)=>many(n,i=>{const q=w/n,a=x+i*q;return `<path d="M${a
 const pot=(x,y,s,c=STEEL)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 -15H6L4 -12Q12 -9 10 -3Q8 0 5 0H-5Q-8 0 -10 -3Q-12 -9 -4 -12Z" fill="${c}" ${thin}/><path d="M-5 -8Q-7 -5 -5 -3" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g>`;
 const heap=(x,y,c)=>[[-8,0],[0,0],[8,0],[-4,-6],[4,-6],[0,-12]].map(([a,b])=>dot(x+a,y+b,4.6,c,thin)).join('');
 const crate=(x,y,c)=>heap(x,y-13,c)+rect(x-15,y-12,30,12,'#b9793a',1,thin)+`<path d="M${x-15} ${y-6}H${x+15}" stroke="${INK}" stroke-width="1"/>`;
-const shopper=(x,c,skin,hair,sari)=>at(x,0,(sari?`<path d="M-6 -36L-11 0H11L6 -36Z" fill="${c}" ${thin}/><path d="M-6 -36L6 -20L9 -4" fill="none" stroke="${GOLD}" stroke-width="2.5"/>`:rect(-6,-20,5,20,INK)+rect(1,-20,5,20,INK)+rect(-7,-38,14,20,c,4,thin))+dot(0,-45,6.5,skin,thin)+`<path d="M-7 -44Q-8 -54 0 -53Q8 -54 7 -45Q3 -50 -3 -49Z" fill="${hair}"/>`+(sari?dot(-7,-44,3.2,hair):''));
+const shopper=(x,c,skin,hair,sari)=>at(x,0,`<g transform="scale(1.5)">`+(sari?`<path d="M-6 -36L-11 0H11L6 -36Z" fill="${c}" ${thin}/><path d="M-6 -36L6 -20L9 -4" fill="none" stroke="${GOLD}" stroke-width="2.5"/>`:rect(-6,-20,5,20,INK)+rect(1,-20,5,20,INK)+rect(-7,-38,14,20,c,4,thin))+dot(0,-45,6.5,skin,thin)+`<path d="M-7 -44Q-8 -54 0 -53Q8 -54 7 -45Q3 -50 -3 -49Z" fill="${hair}"/>`+(sari?dot(-7,-44,3.2,hair):'')+'</g>');
 const bunting=(x0,x1,y)=>`<path d="M${x0} ${y}Q${(x0+x1)/2} ${y+14} ${x1} ${y}" fill="none" stroke="${INK}" stroke-width="1.2"/>`+many(11,i=>{const t=(i+.5)/11,x=x0+(x1-x0)*t,q=y+28*t*(1-t);return `<path d="M${x-5} ${q}H${x+5}L${x} ${q+10}Z" fill="${[RED,GOLD,LEAF,BLUE][i%4]}"/>`});
 // One stall: dark opening, counter and awning
 const stall=(x,c,goods)=>rect(x-37,-104,74,104,'#24483f',0,edge)+goods+awning(x-40,-116,80,20,8,c);
@@ -92,7 +92,7 @@ const myShop=()=>rect(-136,-221,272,221,CREAM,3,edge)+rect(-140,-224,280,9,BLUE,
   rect(42,-104,90,104,BLUE,2,edge)+rect(54,-88,66,88,STEEL,0,thin)+many(10,i=>`<path d="M54 ${-80+i*8}H120" stroke="#8b9a9f" stroke-width="1.3"/>`)+
   awning(-134,-122,176,20,14,RED)+logo(0,-190,66)+cycle(62,RED)+cycle(101,LEAF);
 floor(0,palm(178,.8)+palm(214,.55),[-190,-110,60,100]);
-floor(1,vendor(-178)+bazaar()+shopper(-38,'#8e4585','#a8673f','#1d1a18',1)+shopper(42,BLUE,'#8c5330','#1d1a18')+shopper(152,RED,'#a8673f','#1d1a18',1),[-222,-134,180,225]);
+floor(1,vendor(-178)+bazaar()+shopper(-122,BLUE,'#8c5330','#1d1a18')+shopper(150,RED,'#a8673f','#1d1a18',1),[-222,-134,180,225]);
 // Temple gopuram. The golden kalasam rises to the top while the character reaches up.
 const tier=(y,w,h,c)=>`<path d="M${-w/2} ${y}L${-w/2+7} ${y-h}H${w/2-7}L${w/2} ${y}Z" fill="${c}"/>`+rect(-w/2-4,y-4,w+8,6,GOLD,2)+Array.from({length:Math.floor(w/22)},(_,i,k=Math.floor(w/22))=>`<path class="glow" d="M${(i-(k-1)/2)*20-5} ${y-7}v-${h-20}a5 6 0 0 1 10 0v${h-20}Z" fill="#24483f"/>`).join('');
 floor(2,at(85,0,rect(-84,-52,168,52,INK,2)+rect(-90,-58,180,8,GOLD,2)+`<path d="M-17 0V-28A17 17 0 0 1 17 -28V0Z" fill="${WASH}"/>`+[-62,-40,40,62].map(q=>rect(q-4,-48,8,48,'#24483f')).join('')+
@@ -171,7 +171,7 @@ function camera(v){
 }
 
 /* ---------- Drawing ---------- */
-let W,H,S,phone,FX=[],FY=[],on=false,pos=0,dir=1,way=1,lift=0,shown='';
+let W,H,S,phone,FX=[],FY=[],on=null,pos=0,dir=1,way=1,lift=0,shown='';
 const set=(id,k,v)=>$(id).setAttribute(k,v),panels=chapters.map(c=>$(c.id)),cards=[...document.querySelectorAll('article')];
 const glows=[...document.querySelectorAll('.glow')],wins=[...document.querySelectorAll('.win')];
 function layout(){
@@ -215,8 +215,11 @@ function mark(id){if(id===shown)return;shown=id;document.documentElement.dataset
 // Plain version: a still character introduces each section.
 function still(show){
   document.querySelectorAll('.still').forEach(n=>n.remove());if(!show)return;
-  const pick=['wave','stand','reach','present','stand','present','wave'];
-  panels.forEach((n,i)=>{n.style.translate='';n.insertAdjacentHTML('afterbegin',`<svg class="still" viewBox="-32 -112 64 116" aria-hidden="true">${draw(poses[pick[i]])}</svg>`)});
+  // Phones held sideways and visitors with animations off still get every scene, as a still picture.
+  const spots=[[-60,'wave',125],[0,'wave',235],[-70,'reach',240],[-40,'present',215],null,[0,'wave',235],[-92,'wave',235]];
+  panels.forEach((n,i)=>{n.style.translate='';const q=spots[i];if(!q)return;
+    const art=floors[i].replace('font-size="21"','font-size="13.5"').replace('id="piece"','transform="translate(85 -206)"').replace('id="sapling"','transform="scale(1.95)"').replace('id="sign"','transform="translate(0 -190)"').replace(/(class="(?:glow|win)"[^>]*fill=")#24483f/g,'$1#ffe08a');
+    n.insertAdjacentHTML('beforeend',`<svg class="still" viewBox="-242 ${-q[2]} 484 ${q[2]+44}" aria-hidden="true">${art}<g transform="translate(${q[0]} 0)">${draw(poses[q[1]])}</g></svg>`)});
 }
 
 /* ---------- Scrolling and navigation ---------- */
@@ -227,6 +230,10 @@ function go(id,smooth=true){
 }
 const labels={home:'Home',traders:'Traders',temple:'Temple',nature:'Nature',journey:'Journey',harmony:'Harmony',contact:'Contact'};
 $('track').insertAdjacentHTML('beforeend',chapters.map(c=>`<a href="#${c.id}" data-go="${c.id}" aria-label="${labels[c.id]}" title="${labels[c.id]}" style="top:${spot(c.id)*100}%"></a>`).join(''));
+const menu=$('menu'),openMenu=v=>{menu.setAttribute('aria-expanded',v);document.querySelector('.top').classList.toggle('open',v)};
+menu.addEventListener('click',()=>openMenu(menu.getAttribute('aria-expanded')!=='true'));
+addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))openMenu(false)});
 document.addEventListener('click',e=>{const n=e.target.closest('[data-go]');if(!n||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.replaceState(null,'','#'+n.dataset.go);go(n.dataset.go)});
 // Tabbing to a link in another chapter brings that chapter into view.
 panels.forEach(n=>n.addEventListener('focusin',()=>{if(on&&!n.classList.contains('on'))go(n.id,false)}));

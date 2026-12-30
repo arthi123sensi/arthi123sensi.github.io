@@ -58,6 +58,7 @@ const TA={
  "In December 2026 he joined the CSI Church Christmas celebration as a special guest, with a message of religious harmony.": "டிசம்பர் 2026-ல் சி.எஸ்.ஐ. தேவாலய கிறிஸ்துமஸ் விழாவில் சிறப்பு விருந்தினராகப் பங்கேற்று, மத நல்லிணக்கச் செய்தியைப் பகிர்ந்தார்.",
  "Meet him in Kulithalai": "குளித்தலையில் சந்திக்கலாம்",
  "He also runs VR Gopal Chettiar & Sons, a store for vessels, furniture, electronics and home appliances.": "பாத்திரங்கள், மரச்சாமான்கள், மின்னணு மற்றும் வீட்டு உபயோகப் பொருட்களுக்கான கோபால் செட்டியார் கடையையும் நடத்துகிறார்.",
+ "Menu": "மெனு",
  "Shop": "கடை",
  "VR Gopal Chettiar & Sons": "VR கோபால் செட்டியார் சன்",
  "Address": "முகவரி",
